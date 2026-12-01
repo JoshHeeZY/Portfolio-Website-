@@ -1,139 +1,296 @@
+import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { ExternalLink, Github } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import {
+  Archive,
+  Beer,
+  Briefcase,
+  ChefHat,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Film,
+  Gamepad2,
+  Github,
+  Mic,
+  Newspaper,
+  UtensilsCrossed,
+} from "lucide-react";
+
+const GITHUB = "https://github.com/JoshHeeZY";
+
+type FeaturedProject = {
+  title: string;
+  description: string;
+  tags: string[];
+  icon: LucideIcon;
+  gradient: string;
+  githubUrl: string;
+  liveUrl?: string;
+  status?: string;
+};
+
+type ArchivedProject = {
+  title: string;
+  description: string;
+  tags: string[];
+  githubUrl?: string;
+};
+
+const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Last Orders",
+    description:
+      "A 2D comedy beat 'em up made in Unity 6. It's closing time at the roughest pub in town and you're the bouncer. Features a 3-hit combo system with input buffering, hit-stop and screen shake, data-driven weapons, and enemy AI that telegraphs its attacks.",
+    tags: ["Unity 6", "C#", "2D", "ScriptableObjects"],
+    icon: Beer,
+    gradient: "linear-gradient(135deg, #78350f 0%, #d97706 100%)",
+    githubUrl: `${GITHUB}/last-orders`,
+    status: "In Development",
+  },
+  {
+    title: "JobPilot",
+    description:
+      "A job application tracker built with Laravel and Livewire. Sign in and manage every application from a kanban board, with authentication via Laravel Breeze and tests written in Pest.",
+    tags: ["Laravel", "PHP", "Livewire", "Pest"],
+    icon: Briefcase,
+    gradient: "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)",
+    githubUrl: `${GITHUB}/jobpilot`,
+  },
+  {
+    title: "MeetScribe",
+    description:
+      "An AI meeting transcription and summarisation tool. A Chrome/Edge extension captures Teams and Zoom tab audio, streams it over WebSockets to a Node.js backend for real-time Whisper transcription, then produces key points, action items and decisions in one click.",
+    tags: ["Browser Extension", "Node.js", "WebSockets", "Whisper", "LLMs"],
+    icon: Mic,
+    gradient: "linear-gradient(135deg, #4c1d95 0%, #a855f7 100%)",
+    githubUrl: `${GITHUB}/Meet-Scribe`,
+  },
+  {
+    title: "Family Meal Planner",
+    description:
+      "A 7-day lunch and dinner planner for a family of eight, focused on Cantonese, Teochew and Vietnamese cooking. Includes meal pages, prep-day checklists, a merged weekly grocery list, and installs to a phone as a PWA.",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "PWA"],
+    icon: UtensilsCrossed,
+    gradient: "linear-gradient(135deg, #065f46 0%, #10b981 100%)",
+    githubUrl: `${GITHUB}/family-meal-planner`,
+  },
+  {
+    title: "Theatre of Pain",
+    description:
+      "An unofficial Manchester United fan blog built with Astro. Markdown-powered posts with match-report scoreboards, categories, tags, RSS, and a 'Pain-o-Meter' mood rating on every post.",
+    tags: ["Astro", "Markdown", "Static Site", "RSS"],
+    icon: Newspaper,
+    gradient: "linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%)",
+    githubUrl: `${GITHUB}/theatre-of-pain`,
+  },
+  {
+    title: "Momentum",
+    description:
+      "A physics-based 2D platformer in Unity with pushable crates, springs, swinging ropes and conveyor belts. Built around a player state machine, an event-driven architecture, ScriptableObject configs and object pooling.",
+    tags: ["Unity", "C#", "Physics", "Design Patterns"],
+    icon: Gamepad2,
+    gradient: "linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%)",
+    githubUrl: `${GITHUB}/pixel-run`,
+  },
+  {
+    title: "CookBook",
+    description:
+      "An Android recipe app built with Kotlin and Jetpack Compose. Browse, view and add recipes with prep time and difficulty, and attach a photo from the gallery or camera. Material 3 UI with an MVVM architecture.",
+    tags: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM"],
+    icon: ChefHat,
+    gradient: "linear-gradient(135deg, #9a3412 0%, #f97316 100%)",
+    githubUrl: `${GITHUB}/CookBook`,
+  },
+  {
+    title: "StreamVerse",
+    description:
+      "A Netflix-inspired streaming UI built with plain HTML, CSS and JavaScript. Auto-rotating hero banner, horizontal carousels, detail modals, a built-in video player, live search, and a 'My List' saved to localStorage.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
+    icon: Film,
+    gradient: "linear-gradient(135deg, #000000 0%, #b91c1c 100%)",
+    githubUrl: `${GITHUB}/Netflix-Clone`,
+  },
+];
+
+const archivedProjects: ArchivedProject[] = [
+  {
+    title: "ChefMate",
+    description:
+      "A recipe web app built with Next.js, Prisma and PostgreSQL for browsing, searching and saving recipes.",
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    githubUrl: `${GITHUB}/ChefMate`,
+  },
+  {
+    title: "NetflixClone (v1)",
+    description:
+      "My first Netflix-style streaming clone with authentication and video browsing, since rebuilt as StreamVerse.",
+    tags: ["TypeScript", "React", "API Integration"],
+    githubUrl: `${GITHUB}/NetflixClone`,
+  },
+  {
+    title: "3D Fighting Game",
+    description:
+      "A 3D fighting game in Unity with custom shaders, physics-based combat and character animations.",
+    tags: ["Unity", "C#", "ShaderLab", "3D"],
+    githubUrl: `${GITHUB}/3d-fighting-game`,
+  },
+  {
+    title: "Morning Summariser",
+    description:
+      "An app that curates and summarises morning news and updates.",
+    tags: ["Next.js", "TypeScript", "Automation"],
+    githubUrl: `${GITHUB}/Morning-Summariser`,
+  },
+  {
+    title: "Premier League Statistics",
+    description:
+      "Data analysis and visualisation of the Premier League 2024-2025 season, with player and team insights.",
+    tags: ["Data Analysis", "Visualization", "Sports"],
+    githubUrl: `${GITHUB}/Premier-League-2024-2025-Statistics`,
+  },
+  {
+    title: "Card Game",
+    description:
+      "A strategy card game prototype built in Unity with animated card interactions.",
+    tags: ["Unity", "C#", "Game Design"],
+    githubUrl: `${GITHUB}/Card-Game`,
+  },
+  {
+    title: "Blog",
+    description:
+      "A full-stack blogging platform on the MERN stack (MongoDB, Express, React, Node.js).",
+    tags: ["MongoDB", "Express", "React", "Node.js"],
+  },
+];
 
 export function Projects() {
-  const projects = [
-    {
-      title: "ChefMate",
-      description: "A recipe web app built with Next.js, Prisma, and PostgreSQL. Browse, search, and save your favorite recipes with a modern, intuitive interface.",
-      image: "https://images.unsplash.com/photo-1726713357919-64c34d622097?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZWNpcGUlMjBhcHAlMjBmb29kJTIwZGlzaHxlbnwxfHx8fDE3NjExNjQyMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/ChefMate",
-      status: null
-    },
-    {
-      title: "CookBook",
-      description: "A mobile cookbook application built with Kotlin. Discover new recipes, organize your favorites, and cook with step-by-step instructions on the go.",
-      image: "https://images.unsplash.com/photo-1542010589005-d1eacc3918f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBjb29rYm9vayUyMGFwcHxlbnwxfHx8fDE3NjExNjM4Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["Kotlin", "Android", "Mobile", "Recipe App"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/CookBook",
-      status: null
-    },
-    {
-      title: "NetflixClone",
-      description: "A Netflix-inspired streaming platform clone featuring user authentication, video browsing, and a responsive design built with modern web technologies.",
-      image: "https://images.unsplash.com/photo-1685440663653-fa3e81dd109c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXRmbGl4JTIwc3RyZWFtaW5nfGVufDF8fHx8MTc2MTE2MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["TypeScript", "React", "API Integration"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/NetflixClone",
-      status: null
-    },
-    {
-      title: "3D Fighting Game",
-      description: "An immersive 3D fighting game built in Unity with custom shaders and physics-based combat mechanics. Features character controls and dynamic animations.",
-      image: "https://images.unsplash.com/photo-1633287453177-24823499b02c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1bml0eSUyMDNkJTIwZ2FtZXxlbnwxfHx8fDE3NjExNjI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["Unity", "C#", "ShaderLab", "3D"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/3d-fighting-game",
-      status: null
-    },
-    {
-      title: "Morning Summariser",
-      description: "An intelligent app that curates and summarizes your morning news and updates, helping you start the day informed and organized.",
-      image: "https://images.unsplash.com/photo-1605160780878-e5786731a854?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3JuaW5nJTIwY29mZmVlJTIwbmV3c3BhcGVyfGVufDF8fHx8MTc2MTEzOTg1OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["TypeScript", "API Integration", "Automation"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/Morning-Summariser",
-      status: null
-    },
-    {
-      title: "Premier League Statistics",
-      description: "A data visualization project analyzing Premier League 2024-2025 season statistics with interactive charts and player/team insights.",
-      image: "https://images.unsplash.com/photo-1643796903573-68834ffadcb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmVtaWVyJTIwbGVhZ3VlJTIwZm9vdGJhbGx8ZW58MXx8fHwxNzYxMTQwNDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["Data Analysis", "Visualization", "Sports"],
-      liveUrl: "#",
-      githubUrl: "https://github.com/JoshHee21/Premier-League-2024-2025-Statistics",
-      status: null
-    },
-    {
-      title: "Card Game",
-      description: "An interactive card game built with Unity. Strategic gameplay with smooth animations and engaging mechanics. Currently in development with more features coming soon!",
-      image: "https://images.unsplash.com/photo-1685252709558-336878d46e50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwbGF5aW5nJTIwY2FyZHMlMjBnYW1lfGVufDF8fHx8MTc2MTExMDM2MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["Unity", "C#", "Game Design"],
-      liveUrl: "#",
-      githubUrl: "#",
-      status: "Coming Soon"
-    },
-    {
-      title: "Blog",
-      description: "A full-stack blogging platform built with the MERN stack (MongoDB, Express, React, Node.js). Share stories, tutorials, and insights with a clean, modern interface.",
-      image: "https://images.unsplash.com/photo-1519337265831-281ec6cc8514?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxibG9nJTIwd3JpdGluZ3xlbnwxfHx8fDE3NjExNTYwMjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tags: ["MongoDB", "Express", "React", "Node.js"],
-      liveUrl: "#",
-      githubUrl: "#",
-      status: "Coming Soon"
-    }
-  ];
+  const [showArchive, setShowArchive] = useState(false);
 
   return (
     <section id="projects" className="py-20 px-4 bg-slate-50">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl mb-4">Featured Projects</h2>
-          <p className="text-lg text-slate-600">
-            A selection of my recent work
-          </p>
+          <p className="text-lg text-slate-600">A selection of my recent work</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <Card key={index} className="overflow-hidden hover:shadow-xl transition-shadow">
-              <div className="aspect-video overflow-hidden">
-                <ImageWithFallback
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-2xl">{project.title}</h3>
-                  {project.status && (
-                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                      {project.status}
-                    </Badge>
-                  )}
+          {featuredProjects.map((project) => {
+            const Icon = project.icon;
+            return (
+              <Card
+                key={project.title}
+                className="overflow-hidden hover:shadow-xl transition-shadow"
+              >
+                <div
+                  className="aspect-video overflow-hidden flex items-center justify-center text-white"
+                  style={{ background: project.gradient }}
+                >
+                  <div className="flex flex-col items-center gap-3 hover:scale-105 transition-transform duration-300">
+                    <Icon size={64} strokeWidth={1.5} />
+                    <span className="text-2xl tracking-tight">{project.title}</span>
+                  </div>
                 </div>
-                <p className="text-slate-600">{project.description}</p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIndex) => (
-                    <Badge key={tagIndex} variant="secondary">{tag}</Badge>
-                  ))}
-                </div>
+                <div className="p-6 space-y-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-2xl">{project.title}</h3>
+                    {project.status && (
+                      <Badge
+                        variant="outline"
+                        className="bg-blue-50 text-blue-700 border-blue-200"
+                      >
+                        {project.status}
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-slate-600">{project.description}</p>
 
-                <div className="flex gap-3 pt-2">
-                  <Button variant="default" size="sm" asChild>
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="mr-2" size={16} />
-                      Live Demo
-                    </a>
-                  </Button>
-                  <Button variant="outline" size="sm" asChild>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="mr-2" size={16} />
-                      Code
-                    </a>
-                  </Button>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-3 pt-2">
+                    {project.liveUrl && (
+                      <Button variant="default" size="sm" asChild>
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="mr-2" size={16} />
+                          Live Demo
+                        </a>
+                      </Button>
+                    )}
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2" size={16} />
+                        Code
+                      </a>
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
+        </div>
+
+        <div id="archive" className="pt-12">
+          <div className="text-center space-y-4">
+            <h3 className="text-2xl md:text-2xl">Archive</h3>
+            <p className="text-slate-600">
+              Earlier projects I've built along the way.
+            </p>
+            <Button
+              variant="outline"
+              onClick={() => setShowArchive((v) => !v)}
+              aria-expanded={showArchive}
+              aria-controls="archive-list"
+            >
+              <Archive className="mr-2" size={16} />
+              {showArchive
+                ? "Hide archived projects"
+                : `Show archived projects (${archivedProjects.length})`}
+              {showArchive ? (
+                <ChevronUp size={16} style={{ marginLeft: 8 }} />
+              ) : (
+                <ChevronDown size={16} style={{ marginLeft: 8 }} />
+              )}
+            </Button>
+          </div>
+
+          {showArchive && (
+            <div id="archive-list" className="grid md:grid-cols-3 gap-6 pt-6">
+              {archivedProjects.map((project) => (
+                <Card
+                  key={project.title}
+                  className="p-6 hover:shadow-lg transition-shadow"
+                  style={{ gap: 12 }}
+                >
+                  <h4 className="text-xl">{project.title}</h4>
+                  <p className="text-sm text-slate-600">{project.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                  {project.githubUrl && (
+                    <Button variant="outline" size="sm" className="w-fit" asChild>
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2" size={16} />
+                        Code
+                      </a>
+                    </Button>
+                  )}
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

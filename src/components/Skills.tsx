@@ -4,7 +4,7 @@ export function Skills() {
   const skillCategories = [
     {
       category: "Web Development",
-      skills: ["TypeScript", "Next.js", "React", "Prisma", "PostgreSQL", "HTML/CSS"]
+      skills: ["TypeScript", "Next.js", "React", "Astro", "Laravel", "PHP", "Prisma", "PostgreSQL", "HTML/CSS"]
     },
     {
       category: "Game Development",

@@ -11,10 +11,8 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  Film,
   Gamepad2,
   Github,
-  Mic,
   Newspaper,
   UtensilsCrossed,
 } from "lucide-react";
@@ -60,15 +58,6 @@ const featuredProjects: FeaturedProject[] = [
     githubUrl: `${GITHUB}/jobpilot`,
   },
   {
-    title: "MeetScribe",
-    description:
-      "An AI meeting transcription and summarisation tool. A Chrome/Edge extension captures Teams and Zoom tab audio, streams it over WebSockets to a Node.js backend for real-time Whisper transcription, then produces key points, action items and decisions in one click.",
-    tags: ["Browser Extension", "Node.js", "WebSockets", "Whisper", "LLMs"],
-    icon: Mic,
-    gradient: "linear-gradient(135deg, #4c1d95 0%, #a855f7 100%)",
-    githubUrl: `${GITHUB}/Meet-Scribe`,
-  },
-  {
     title: "Family Meal Planner",
     description:
       "A 7-day lunch and dinner planner for a family of eight, focused on Cantonese, Teochew and Vietnamese cooking. Includes meal pages, prep-day checklists, a merged weekly grocery list, and installs to a phone as a PWA.",
@@ -94,6 +83,7 @@ const featuredProjects: FeaturedProject[] = [
     icon: Gamepad2,
     gradient: "linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%)",
     githubUrl: `${GITHUB}/pixel-run`,
+    status: "Coming Soon",
   },
   {
     title: "CookBook",
@@ -103,15 +93,6 @@ const featuredProjects: FeaturedProject[] = [
     icon: ChefHat,
     gradient: "linear-gradient(135deg, #9a3412 0%, #f97316 100%)",
     githubUrl: `${GITHUB}/CookBook`,
-  },
-  {
-    title: "StreamVerse",
-    description:
-      "A Netflix-inspired streaming UI built with plain HTML, CSS and JavaScript. Auto-rotating hero banner, horizontal carousels, detail modals, a built-in video player, live search, and a 'My List' saved to localStorage.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
-    icon: Film,
-    gradient: "linear-gradient(135deg, #000000 0%, #b91c1c 100%)",
-    githubUrl: `${GITHUB}/Netflix-Clone`,
   },
 ];
 
@@ -129,6 +110,13 @@ const archivedProjects: ArchivedProject[] = [
       "My first Netflix-style streaming clone with authentication and video browsing, since rebuilt as StreamVerse.",
     tags: ["TypeScript", "React", "API Integration"],
     githubUrl: `${GITHUB}/NetflixClone`,
+  },
+  {
+    title: "StreamVerse",
+    description:
+      "A Netflix-inspired streaming UI in plain HTML, CSS and JavaScript with carousels, a built-in video player, live search and a 'My List' saved to localStorage.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
+    githubUrl: `${GITHUB}/Netflix-Clone`,
   },
   {
     title: "3D Fighting Game",

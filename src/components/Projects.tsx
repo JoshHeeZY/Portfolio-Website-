@@ -172,8 +172,22 @@ const archivedProjects: ArchivedProject[] = [
   },
 ];
 
+const tabs: ("All" | Category)[] = [
+  "All",
+  "Software Dev",
+  "Game Dev",
+  "Cyber Security",
+  "Data & AI",
+];
+
 export function Projects() {
   const [showArchive, setShowArchive] = useState(false);
+  const [activeTab, setActiveTab] = useState<"All" | Category>("All");
+
+  const inTab = (project: { category: Category }) =>
+    activeTab === "All" || project.category === activeTab;
+  const visibleFeatured = featuredProjects.filter(inTab);
+  const visibleArchived = archivedProjects.filter(inTab);
 
   return (
     <section id="projects" className="py-20 px-4 bg-slate-50">
@@ -181,10 +195,37 @@ export function Projects() {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl mb-4">Featured Projects</h2>
           <p className="text-lg text-slate-600">A selection of my recent work</p>
+
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap justify-center gap-2"
+            style={{ marginTop: 32 }}
+          >
+            {tabs.map((tab) => (
+              <Button
+                key={tab}
+                role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls="projects-list"
+                variant={activeTab === tab ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </Button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => {
+        {visibleFeatured.length === 0 && (
+          <p className="text-center text-slate-600">
+            No featured projects in this category yet.
+          </p>
+        )}
+
+        <div id="projects-list" className="grid md:grid-cols-2 gap-8">
+          {visibleFeatured.map((project) => {
             const Icon = project.icon;
             return (
               <Card
@@ -244,60 +285,62 @@ export function Projects() {
           })}
         </div>
 
-        <div id="archive" className="pt-12">
-          <div className="text-center space-y-4">
-            <h3 className="text-2xl md:text-2xl">Archive</h3>
-            <p className="text-slate-600">
-              Earlier projects I've built along the way.
-            </p>
-            <Button
-              variant="outline"
-              onClick={() => setShowArchive((v) => !v)}
-              aria-expanded={showArchive}
-              aria-controls="archive-list"
-            >
-              <Archive className="mr-2" size={16} />
-              {showArchive
-                ? "Hide archived projects"
-                : `Show archived projects (${archivedProjects.length})`}
-              {showArchive ? (
-                <ChevronUp size={16} style={{ marginLeft: 8 }} />
-              ) : (
-                <ChevronDown size={16} style={{ marginLeft: 8 }} />
-              )}
-            </Button>
-          </div>
-
-          {showArchive && (
-            <div id="archive-list" className="grid md:grid-cols-3 gap-6 pt-6">
-              {archivedProjects.map((project) => (
-                <Card
-                  key={project.title}
-                  className="p-6 hover:shadow-lg transition-shadow"
-                  style={{ gap: 12 }}
-                >
-                  <h4 className="text-xl">{project.title}</h4>
-                  <p className="text-sm text-slate-600">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                  {project.githubUrl && (
-                    <Button variant="outline" size="sm" className="w-fit" asChild>
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="mr-2" size={16} />
-                        Code
-                      </a>
-                    </Button>
-                  )}
-                </Card>
-              ))}
+        {visibleArchived.length > 0 && (
+          <div id="archive" className="pt-12">
+            <div className="text-center space-y-4">
+              <h3 className="text-2xl md:text-2xl">Archive</h3>
+              <p className="text-slate-600">
+                Earlier projects I've built along the way.
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => setShowArchive((v) => !v)}
+                aria-expanded={showArchive}
+                aria-controls="archive-list"
+              >
+                <Archive className="mr-2" size={16} />
+                {showArchive
+                  ? "Hide archived projects"
+                  : `Show archived projects (${visibleArchived.length})`}
+                {showArchive ? (
+                  <ChevronUp size={16} style={{ marginLeft: 8 }} />
+                ) : (
+                  <ChevronDown size={16} style={{ marginLeft: 8 }} />
+                )}
+              </Button>
             </div>
-          )}
-        </div>
+
+            {showArchive && (
+              <div id="archive-list" className="grid md:grid-cols-3 gap-6 pt-6">
+                {visibleArchived.map((project) => (
+                  <Card
+                    key={project.title}
+                    className="p-6 hover:shadow-lg transition-shadow"
+                    style={{ gap: 12 }}
+                  >
+                    <h4 className="text-xl">{project.title}</h4>
+                    <p className="text-sm text-slate-600">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                    {project.githubUrl && (
+                      <Button variant="outline" size="sm" className="w-fit" asChild>
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                          <Github className="mr-2" size={16} />
+                          Code
+                        </a>
+                      </Button>
+                    )}
+                  </Card>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

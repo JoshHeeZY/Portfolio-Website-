@@ -14,7 +14,9 @@ import {
   Gamepad2,
   Github,
   Newspaper,
+  Salad,
   ShieldCheck,
+  Trophy,
   UtensilsCrossed,
 } from "lucide-react";
 
@@ -114,6 +116,27 @@ const featuredProjects: FeaturedProject[] = [
     icon: ShieldCheck,
     gradient: "linear-gradient(135deg, #111827 0%, #16a34a 100%)",
     githubUrl: `${GITHUB}/Cyber-Blog`,
+  },
+  {
+    title: "World Cup 2022 Dashboard",
+    description:
+      "An interactive Streamlit dashboard for exploring the 2022 FIFA World Cup, built on StatsBomb open match data.",
+    tags: ["Python", "Streamlit", "StatsBomb", "Data Visualization"],
+    category: "Data & AI",
+    icon: Trophy,
+    gradient: "linear-gradient(135deg, #4c0519 0%, #be123c 100%)",
+    githubUrl: `${GITHUB}/world-cup-2022-dashboard`,
+  },
+  {
+    title: "Food Calorie Estimator",
+    description:
+      "A deep learning model in PyTorch that estimates the calories in a meal from a photo of the food.",
+    tags: ["Python", "PyTorch", "Computer Vision", "Deep Learning"],
+    category: "Data & AI",
+    icon: Salad,
+    gradient: "linear-gradient(135deg, #3b0764 0%, #a855f7 100%)",
+    githubUrl: `${GITHUB}/food-calorie-estimator`,
+    status: "In Development",
   },
 ];
 

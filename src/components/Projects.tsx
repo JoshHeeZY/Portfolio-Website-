@@ -19,10 +19,13 @@ import {
 
 const GITHUB = "https://github.com/JoshHeeZY";
 
+type Category = "Software Dev" | "Game Dev" | "Cyber Security" | "Data & AI";
+
 type FeaturedProject = {
   title: string;
   description: string;
   tags: string[];
+  category: Category;
   icon: LucideIcon;
   gradient: string;
   githubUrl: string;
@@ -34,6 +37,7 @@ type ArchivedProject = {
   title: string;
   description: string;
   tags: string[];
+  category: Category;
   githubUrl?: string;
 };
 
@@ -43,6 +47,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "A 2D comedy beat 'em up made in Unity 6. It's closing time at the roughest pub in town and you're the bouncer. Features a 3-hit combo system with input buffering, hit-stop and screen shake, data-driven weapons, and enemy AI that telegraphs its attacks.",
     tags: ["Unity 6", "C#", "2D", "ScriptableObjects"],
+    category: "Game Dev",
     icon: Beer,
     gradient: "linear-gradient(135deg, #78350f 0%, #d97706 100%)",
     githubUrl: `${GITHUB}/last-orders`,
@@ -53,6 +58,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "A job application tracker built with Laravel and Livewire. Sign in and manage every application from a kanban board, with authentication via Laravel Breeze and tests written in Pest.",
     tags: ["Laravel", "PHP", "Livewire", "Pest"],
+    category: "Software Dev",
     icon: Briefcase,
     gradient: "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)",
     githubUrl: `${GITHUB}/jobpilot`,
@@ -62,6 +68,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "A 7-day lunch and dinner planner for a family of eight, focused on Cantonese, Teochew and Vietnamese cooking. Includes meal pages, prep-day checklists, a merged weekly grocery list, and installs to a phone as a PWA.",
     tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "PWA"],
+    category: "Software Dev",
     icon: UtensilsCrossed,
     gradient: "linear-gradient(135deg, #065f46 0%, #10b981 100%)",
     githubUrl: `${GITHUB}/family-meal-planner`,
@@ -71,6 +78,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "An unofficial Manchester United fan blog built with Astro. Markdown-powered posts with match-report scoreboards, categories, tags, RSS, and a 'Pain-o-Meter' mood rating on every post.",
     tags: ["Astro", "Markdown", "Static Site", "RSS"],
+    category: "Software Dev",
     icon: Newspaper,
     gradient: "linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%)",
     githubUrl: `${GITHUB}/theatre-of-pain`,
@@ -80,6 +88,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "A physics-based 2D platformer in Unity with pushable crates, springs, swinging ropes and conveyor belts. Built around a player state machine, an event-driven architecture, ScriptableObject configs and object pooling.",
     tags: ["Unity", "C#", "Physics", "Design Patterns"],
+    category: "Game Dev",
     icon: Gamepad2,
     gradient: "linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%)",
     githubUrl: `${GITHUB}/pixel-run`,
@@ -90,6 +99,7 @@ const featuredProjects: FeaturedProject[] = [
     description:
       "An Android recipe app built with Kotlin and Jetpack Compose. Browse, view and add recipes with prep time and difficulty, and attach a photo from the gallery or camera. Material 3 UI with an MVVM architecture.",
     tags: ["Kotlin", "Jetpack Compose", "Material 3", "MVVM"],
+    category: "Software Dev",
     icon: ChefHat,
     gradient: "linear-gradient(135deg, #9a3412 0%, #f97316 100%)",
     githubUrl: `${GITHUB}/CookBook`,
@@ -102,6 +112,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "A recipe web app built with Next.js, Prisma and PostgreSQL for browsing, searching and saving recipes.",
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    category: "Software Dev",
     githubUrl: `${GITHUB}/ChefMate`,
   },
   {
@@ -109,6 +120,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "My first Netflix-style streaming clone with authentication and video browsing, since rebuilt as StreamVerse.",
     tags: ["TypeScript", "React", "API Integration"],
+    category: "Software Dev",
     githubUrl: `${GITHUB}/NetflixClone`,
   },
   {
@@ -116,6 +128,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "A Netflix-inspired streaming UI in plain HTML, CSS and JavaScript with carousels, a built-in video player, live search and a 'My List' saved to localStorage.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive"],
+    category: "Software Dev",
     githubUrl: `${GITHUB}/Netflix-Clone`,
   },
   {
@@ -123,6 +136,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "A 3D fighting game in Unity with custom shaders, physics-based combat and character animations.",
     tags: ["Unity", "C#", "ShaderLab", "3D"],
+    category: "Game Dev",
     githubUrl: `${GITHUB}/3d-fighting-game`,
   },
   {
@@ -130,6 +144,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "An app that curates and summarises morning news and updates.",
     tags: ["Next.js", "TypeScript", "Automation"],
+    category: "Software Dev",
     githubUrl: `${GITHUB}/Morning-Summariser`,
   },
   {
@@ -137,6 +152,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "Data analysis and visualisation of the Premier League 2024-2025 season, with player and team insights.",
     tags: ["Data Analysis", "Visualization", "Sports"],
+    category: "Data & AI",
     githubUrl: `${GITHUB}/Premier-League-2024-2025-Statistics`,
   },
   {
@@ -144,6 +160,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "A strategy card game prototype built in Unity with animated card interactions.",
     tags: ["Unity", "C#", "Game Design"],
+    category: "Game Dev",
     githubUrl: `${GITHUB}/Card-Game`,
   },
   {
@@ -151,6 +168,7 @@ const archivedProjects: ArchivedProject[] = [
     description:
       "A full-stack blogging platform on the MERN stack (MongoDB, Express, React, Node.js).",
     tags: ["MongoDB", "Express", "React", "Node.js"],
+    category: "Software Dev",
   },
 ];
 

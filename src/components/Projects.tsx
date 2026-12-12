@@ -14,6 +14,7 @@ import {
   Gamepad2,
   Github,
   Newspaper,
+  ShieldCheck,
   UtensilsCrossed,
 } from "lucide-react";
 
@@ -103,6 +104,16 @@ const featuredProjects: FeaturedProject[] = [
     icon: ChefHat,
     gradient: "linear-gradient(135deg, #9a3412 0%, #f97316 100%)",
     githubUrl: `${GITHUB}/CookBook`,
+  },
+  {
+    title: "Cyber Blog",
+    description:
+      "A cybersecurity blog built with Next.js 14, where I write about security topics.",
+    tags: ["Next.js 14", "React", "Cybersecurity"],
+    category: "Cyber Security",
+    icon: ShieldCheck,
+    gradient: "linear-gradient(135deg, #111827 0%, #16a34a 100%)",
+    githubUrl: `${GITHUB}/Cyber-Blog`,
   },
 ];
 
